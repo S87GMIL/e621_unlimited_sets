@@ -14,50 +14,61 @@ class SetViewerController extends SetBaseController {
     }
 
     #displayCustomSets() {
-        const tableBody = document.querySelector("#set-index > table > tbody");
+        const tableBody = document.querySelector("#set-index > div > ul");
 
         this.#getUserSetInstance()
             .getSets()
             .forEach(setInstance => {
-                const tableRow = document.createElement("tr");
+                const tableRow = document.createElement("li");
                 tableRow.dataset.isCustoMSet = true;
+                tableRow.classList = ["index-list-item set-list-item", "set-list-item"];
 
-                const nameCell = document.createElement("td");
+                const idCell = document.createElement("div");
+                const idText = document.createElement("span");
+                idText.classList = ["index-list-label"];
+                idText.innerText = setInstance.getId();
+                idCell.appendChild(idText);
+                tableRow.appendChild(idCell);
+
+                const nameCell = document.createElement("div");
                 const setLink = document.createElement("a");
                 setLink.href = `/custom_sets/${setInstance.getId()}`;
                 setLink.innerText = setInstance.getLabel();
                 nameCell.appendChild(setLink);
                 tableRow.appendChild(nameCell);
 
-                const idCell = document.createElement("td");
+                const shortNameCell = document.createElement("div");
                 const idLink = document.createElement("a");
                 idLink.href = `/posts?tags=custom_set:${setInstance.getId()}`;
                 idLink.innerText = setInstance.getId();
-                idCell.appendChild(idLink);
-                tableRow.appendChild(idCell);
+                shortNameCell.appendChild(idLink);
+                tableRow.appendChild(shortNameCell);
 
-                const creatorCell = document.createElement("td");
+                const creatorCell = document.createElement("div");
                 const authorLink = document.createElement("a");
                 authorLink.href = `/users/${UserHelper.getCurrentUserId()}`;
                 authorLink.innerText = UserHelper.getCurrentUserName();
                 creatorCell.appendChild(authorLink);
                 tableRow.appendChild(creatorCell);
 
-                const postCountCell = document.createElement("td");
+                const postCountCell = document.createElement("div");
+                postCountCell.classList = ["sl-posts", "index-list-number"];
                 postCountCell.innerText = setInstance.getPosts().length;
                 tableRow.appendChild(postCountCell);
 
-                const createdOnCell = document.createElement("td");
+                const createdOnCell = document.createElement("div");
+                createdOnCell.classList = ["sl-dates", "sl-created", "index-list-muted"];
                 const daysSinceCreation = Math.round((new Date().getTime() - setInstance.getCreationDate()) / (1000 * 3600 * 24));
                 createdOnCell.innerText = `${daysSinceCreation} days ago`;
                 tableRow.appendChild(createdOnCell);
 
-                const updaedOnCell = document.createElement("td");
+                const updaedOnCell = document.createElement("div");
+                updaedOnCell.classList = ["sl-dates", "sl-created", "index-list-muted"];
                 const daysSinceLastChange = Math.round((new Date().getTime() - setInstance.getLastChangedDate()) / (1000 * 3600 * 24));
                 updaedOnCell.innerText = `${daysSinceLastChange} days ago`;
                 tableRow.appendChild(updaedOnCell);
 
-                const StatusCell = document.createElement("td");
+                const StatusCell = document.createElement("div");
                 const visibilityState = document.createElement("div");
                 visibilityState.innerText = "Private / Offline";
                 StatusCell.appendChild(visibilityState);
